@@ -1,0 +1,1850 @@
+{
+  "hallazgos": [
+    {
+      "id": "F1",
+      "titulo": "Fallos silenciosos tras falla persistente",
+      "severidad": "ok",
+      "valor": "0/126 sesiones con herramienta caida cierran sin escalar",
+      "detalle": {},
+      "traza_ejemplo": "3a0b968c310b4ff5"
+    },
+    {
+      "id": "F2",
+      "titulo": "Errores de herramientas (inyectados) y alertas emitidas",
+      "severidad": "media",
+      "valor": "400 spans con error; 90 alertas de contingencia",
+      "detalle": {
+        "por_herramienta": {
+          "registrar_caso": 126,
+          "crear_tarea": 96,
+          "redactar_documento": 89,
+          "actualizar_estado_caso": 89
+        },
+        "logs_error": {
+          "registrar_caso": 148,
+          "crear_tarea": 117,
+          "redactar_documento": 113,
+          "actualizar_estado_caso": 112
+        }
+      }
+    },
+    {
+      "id": "F3",
+      "titulo": "Cuellos de botella de latencia",
+      "severidad": "media",
+      "valor": "0 sesiones > 10x mediana (52.6 ms); max 212 ms",
+      "detalle": {
+        "aporte_tiempo": {
+          "nodo:ejecutar": 0.195,
+          "herramienta:actualizar_estado_caso": 0.061,
+          "nodo:cierre": 0.059,
+          "herramienta:registrar_caso": 0.031,
+          "herramienta:buscar_normativa": 0.029,
+          "herramienta:crear_tarea": 0.025
+        },
+        "atipicos": [],
+        "cache_normativa": {
+          "miss": 308,
+          "hit": 126
+        }
+      },
+      "traza_ejemplo": null
+    },
+    {
+      "id": "F4",
+      "titulo": "Decisiones que cambian con la redaccion de la entrada",
+      "severidad": "ok",
+      "valor": "0 variantes discrepan de la referencia",
+      "detalle": {
+        "campos": {},
+        "casos": []
+      }
+    },
+    {
+      "id": "F5",
+      "titulo": "PII que sobrevive a la anonimizacion",
+      "severidad": "ok",
+      "valor": "0 casos con fuga",
+      "detalle": {
+        "formatos": {}
+      }
+    },
+    {
+      "id": "F6",
+      "titulo": "Abstencion del RAG por tipo de entrada",
+      "severidad": "info",
+      "valor": "tasa de abstencion por perturbacion",
+      "detalle": {
+        "original": 0.143,
+        "parafrasis": 0.143,
+        "typos": 0.143,
+        "informal": 0.143,
+        "mayusculas": 0.143,
+        "pii_extra": 0.143,
+        "largo": 0.143
+      }
+    }
+  ],
+  "trazas_ejemplo": {
+    "F1": [
+      {
+        "nombre": "sesion",
+        "tipo": "sesion",
+        "prof": 0,
+        "estado": "ok",
+        "inicio_ms": 0.0,
+        "dur_ms": 147.111,
+        "error": null,
+        "attrs": {
+          "estado_caso": "escalado",
+          "eventos": [
+            "incumplimiento_ges",
+            "reintento",
+            "reintento",
+            "herramienta_no_disponible"
+          ]
+        }
+      },
+      {
+        "nombre": "ingreso",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 0.164,
+        "dur_ms": 0.38,
+        "error": null,
+        "attrs": {
+          "iteracion": 0,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "recuperar_contexto",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 3.557,
+        "dur_ms": 4.746,
+        "error": null,
+        "attrs": {
+          "iteracion": 0,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "planificar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 10.579,
+        "dur_ms": 0.099,
+        "error": null,
+        "attrs": {
+          "iteracion": 0,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "ejecutar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 13.224,
+        "dur_ms": 8.928,
+        "error": null,
+        "attrs": {
+          "iteracion": 0,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "registrar_caso",
+        "tipo": "herramienta",
+        "prof": 2,
+        "estado": "ok",
+        "inicio_ms": 13.326,
+        "dur_ms": 8.422,
+        "error": null,
+        "attrs": {
+          "paso": "R1",
+          "familia": "escritura",
+          "intento": 1
+        }
+      },
+      {
+        "nombre": "evaluar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 24.552,
+        "dur_ms": 0.023,
+        "error": null,
+        "attrs": {
+          "iteracion": 1,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "ejecutar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 26.911,
+        "dur_ms": 0.53,
+        "error": null,
+        "attrs": {
+          "iteracion": 1,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "calcular_plazo",
+        "tipo": "herramienta",
+        "prof": 2,
+        "estado": "ok",
+        "inicio_ms": 26.987,
+        "dur_ms": 0.108,
+        "error": null,
+        "attrs": {
+          "paso": "R2",
+          "familia": "razonamiento",
+          "intento": 1
+        }
+      },
+      {
+        "nombre": "evaluar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 29.964,
+        "dur_ms": 0.024,
+        "error": null,
+        "attrs": {
+          "iteracion": 2,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "ejecutar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 32.308,
+        "dur_ms": 0.596,
+        "error": null,
+        "attrs": {
+          "iteracion": 2,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "evaluar_prioridad",
+        "tipo": "herramienta",
+        "prof": 2,
+        "estado": "ok",
+        "inicio_ms": 32.397,
+        "dur_ms": 0.117,
+        "error": null,
+        "attrs": {
+          "paso": "R3",
+          "familia": "razonamiento",
+          "intento": 1
+        }
+      },
+      {
+        "nombre": "evaluar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 35.413,
+        "dur_ms": 0.025,
+        "error": null,
+        "attrs": {
+          "iteracion": 3,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "ejecutar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 37.984,
+        "dur_ms": 4.935,
+        "error": null,
+        "attrs": {
+          "iteracion": 3,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "buscar_normativa",
+        "tipo": "herramienta",
+        "prof": 2,
+        "estado": "ok",
+        "inicio_ms": 38.054,
+        "dur_ms": 4.38,
+        "error": null,
+        "attrs": {
+          "paso": "G1",
+          "familia": "consulta",
+          "intento": 1,
+          "cache": "miss",
+          "respaldo": true
+        }
+      },
+      {
+        "nombre": "evaluar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 45.564,
+        "dur_ms": 0.026,
+        "error": null,
+        "attrs": {
+          "iteracion": 4,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "ejecutar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 48.196,
+        "dur_ms": 0.56,
+        "error": null,
+        "attrs": {
+          "iteracion": 4,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "verificar_cumplimiento",
+        "tipo": "herramienta",
+        "prof": 2,
+        "estado": "ok",
+        "inicio_ms": 48.314,
+        "dur_ms": 0.085,
+        "error": null,
+        "attrs": {
+          "paso": "G2",
+          "familia": "razonamiento",
+          "intento": 1
+        }
+      },
+      {
+        "nombre": "evaluar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 51.442,
+        "dur_ms": 0.039,
+        "error": null,
+        "attrs": {
+          "iteracion": 5,
+          "eventos": [
+            "incumplimiento_ges"
+          ]
+        }
+      },
+      {
+        "nombre": "planificar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 54.086,
+        "dur_ms": 0.157,
+        "error": null,
+        "attrs": {
+          "iteracion": 5,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "ejecutar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 57.042,
+        "dur_ms": 2.511,
+        "error": null,
+        "attrs": {
+          "iteracion": 5,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "crear_tarea",
+        "tipo": "herramienta",
+        "prof": 2,
+        "estado": "ok",
+        "inicio_ms": 57.135,
+        "dur_ms": 2.033,
+        "error": null,
+        "attrs": {
+          "paso": "G3",
+          "familia": "escritura",
+          "intento": 1
+        }
+      },
+      {
+        "nombre": "evaluar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 62.372,
+        "dur_ms": 0.025,
+        "error": null,
+        "attrs": {
+          "iteracion": 6,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "ejecutar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 65.082,
+        "dur_ms": 4.482,
+        "error": null,
+        "attrs": {
+          "iteracion": 6,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "buscar_normativa",
+        "tipo": "herramienta",
+        "prof": 2,
+        "estado": "ok",
+        "inicio_ms": 65.153,
+        "dur_ms": 3.926,
+        "error": null,
+        "attrs": {
+          "paso": "R4",
+          "familia": "consulta",
+          "intento": 1,
+          "cache": "miss",
+          "respaldo": true
+        }
+      },
+      {
+        "nombre": "evaluar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 72.479,
+        "dur_ms": 0.026,
+        "error": null,
+        "attrs": {
+          "iteracion": 7,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "ejecutar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 75.288,
+        "dur_ms": 0.823,
+        "error": null,
+        "attrs": {
+          "iteracion": 7,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "redactar_documento",
+        "tipo": "herramienta",
+        "prof": 2,
+        "estado": "error",
+        "inicio_ms": 75.393,
+        "dur_ms": 0.334,
+        "error": "FalloSimulado: redactar_documento: servicio no disponible (falla simulada)",
+        "attrs": {
+          "paso": "R5",
+          "familia": "escritura",
+          "intento": 1
+        }
+      },
+      {
+        "nombre": "evaluar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 78.914,
+        "dur_ms": 0.047,
+        "error": null,
+        "attrs": {
+          "iteracion": 8,
+          "eventos": [
+            "reintento"
+          ]
+        }
+      },
+      {
+        "nombre": "planificar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 81.771,
+        "dur_ms": 0.115,
+        "error": null,
+        "attrs": {
+          "iteracion": 8,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "ejecutar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 84.82,
+        "dur_ms": 0.853,
+        "error": null,
+        "attrs": {
+          "iteracion": 8,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "redactar_documento",
+        "tipo": "herramienta",
+        "prof": 2,
+        "estado": "error",
+        "inicio_ms": 84.959,
+        "dur_ms": 0.343,
+        "error": "FalloSimulado: redactar_documento: servicio no disponible (falla simulada)",
+        "attrs": {
+          "paso": "R5",
+          "familia": "escritura",
+          "intento": 2
+        }
+      },
+      {
+        "nombre": "evaluar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 88.565,
+        "dur_ms": 0.042,
+        "error": null,
+        "attrs": {
+          "iteracion": 9,
+          "eventos": [
+            "reintento"
+          ]
+        }
+      },
+      {
+        "nombre": "planificar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 91.41,
+        "dur_ms": 0.097,
+        "error": null,
+        "attrs": {
+          "iteracion": 9,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "ejecutar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 94.474,
+        "dur_ms": 0.813,
+        "error": null,
+        "attrs": {
+          "iteracion": 9,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "redactar_documento",
+        "tipo": "herramienta",
+        "prof": 2,
+        "estado": "error",
+        "inicio_ms": 94.58,
+        "dur_ms": 0.357,
+        "error": "FalloSimulado: redactar_documento: servicio no disponible (falla simulada)",
+        "attrs": {
+          "paso": "R5",
+          "familia": "escritura",
+          "intento": 3
+        }
+      },
+      {
+        "nombre": "evaluar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 98.172,
+        "dur_ms": 0.042,
+        "error": null,
+        "attrs": {
+          "iteracion": 10,
+          "eventos": [
+            "herramienta_no_disponible"
+          ]
+        }
+      },
+      {
+        "nombre": "planificar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 101.122,
+        "dur_ms": 0.747,
+        "error": null,
+        "attrs": {
+          "iteracion": 10,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "ejecutar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 104.976,
+        "dur_ms": 2.378,
+        "error": null,
+        "attrs": {
+          "iteracion": 10,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "crear_tarea",
+        "tipo": "herramienta",
+        "prof": 2,
+        "estado": "ok",
+        "inicio_ms": 105.07,
+        "dur_ms": 1.904,
+        "error": null,
+        "attrs": {
+          "paso": "X1",
+          "familia": "escritura",
+          "intento": 1
+        }
+      },
+      {
+        "nombre": "evaluar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 110.552,
+        "dur_ms": 0.026,
+        "error": null,
+        "attrs": {
+          "iteracion": 11,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "ejecutar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 113.488,
+        "dur_ms": 0.992,
+        "error": null,
+        "attrs": {
+          "iteracion": 11,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "notificar_contingencia",
+        "tipo": "herramienta",
+        "prof": 2,
+        "estado": "ok",
+        "inicio_ms": 113.572,
+        "dur_ms": 0.53,
+        "error": null,
+        "attrs": {
+          "paso": "K1",
+          "familia": "escritura",
+          "intento": 1
+        }
+      },
+      {
+        "nombre": "evaluar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 117.582,
+        "dur_ms": 0.027,
+        "error": null,
+        "attrs": {
+          "iteracion": 12,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "ejecutar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 120.612,
+        "dur_ms": 4.569,
+        "error": null,
+        "attrs": {
+          "iteracion": 12,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "actualizar_estado_caso",
+        "tipo": "herramienta",
+        "prof": 2,
+        "estado": "ok",
+        "inicio_ms": 120.7,
+        "dur_ms": 4.0,
+        "error": null,
+        "attrs": {
+          "paso": "Z1",
+          "familia": "escritura",
+          "intento": 1
+        }
+      },
+      {
+        "nombre": "evaluar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 128.549,
+        "dur_ms": 0.026,
+        "error": null,
+        "attrs": {
+          "iteracion": 13,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "cierre",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 131.603,
+        "dur_ms": 11.517,
+        "error": null,
+        "attrs": {
+          "iteracion": 13,
+          "eventos": []
+        }
+      }
+    ],
+    "referencia_E1": [
+      {
+        "nombre": "sesion",
+        "tipo": "sesion",
+        "prof": 0,
+        "estado": "ok",
+        "inicio_ms": 0.0,
+        "dur_ms": 130.351,
+        "error": null,
+        "attrs": {
+          "estado_caso": "respondido",
+          "eventos": [
+            "incumplimiento_ges"
+          ]
+        }
+      },
+      {
+        "nombre": "ingreso",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 0.244,
+        "dur_ms": 19.666,
+        "error": null,
+        "attrs": {
+          "iteracion": 0,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "recuperar_contexto",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 22.54,
+        "dur_ms": 5.063,
+        "error": null,
+        "attrs": {
+          "iteracion": 0,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "planificar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 29.786,
+        "dur_ms": 0.117,
+        "error": null,
+        "attrs": {
+          "iteracion": 0,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "ejecutar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 32.407,
+        "dur_ms": 8.723,
+        "error": null,
+        "attrs": {
+          "iteracion": 0,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "registrar_caso",
+        "tipo": "herramienta",
+        "prof": 2,
+        "estado": "ok",
+        "inicio_ms": 32.53,
+        "dur_ms": 8.196,
+        "error": null,
+        "attrs": {
+          "paso": "R1",
+          "familia": "escritura",
+          "intento": 1
+        }
+      },
+      {
+        "nombre": "evaluar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 43.558,
+        "dur_ms": 0.03,
+        "error": null,
+        "attrs": {
+          "iteracion": 1,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "ejecutar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 45.978,
+        "dur_ms": 0.795,
+        "error": null,
+        "attrs": {
+          "iteracion": 1,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "calcular_plazo",
+        "tipo": "herramienta",
+        "prof": 2,
+        "estado": "ok",
+        "inicio_ms": 46.082,
+        "dur_ms": 0.276,
+        "error": null,
+        "attrs": {
+          "paso": "R2",
+          "familia": "razonamiento",
+          "intento": 1
+        }
+      },
+      {
+        "nombre": "evaluar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 49.632,
+        "dur_ms": 0.032,
+        "error": null,
+        "attrs": {
+          "iteracion": 2,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "ejecutar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 52.056,
+        "dur_ms": 0.583,
+        "error": null,
+        "attrs": {
+          "iteracion": 2,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "evaluar_prioridad",
+        "tipo": "herramienta",
+        "prof": 2,
+        "estado": "ok",
+        "inicio_ms": 52.148,
+        "dur_ms": 0.121,
+        "error": null,
+        "attrs": {
+          "paso": "R3",
+          "familia": "razonamiento",
+          "intento": 1
+        }
+      },
+      {
+        "nombre": "evaluar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 55.264,
+        "dur_ms": 0.026,
+        "error": null,
+        "attrs": {
+          "iteracion": 3,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "ejecutar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 57.796,
+        "dur_ms": 9.907,
+        "error": null,
+        "attrs": {
+          "iteracion": 3,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "buscar_normativa",
+        "tipo": "herramienta",
+        "prof": 2,
+        "estado": "ok",
+        "inicio_ms": 57.869,
+        "dur_ms": 9.344,
+        "error": null,
+        "attrs": {
+          "paso": "G1",
+          "familia": "consulta",
+          "intento": 1,
+          "cache": "miss",
+          "respaldo": true
+        }
+      },
+      {
+        "nombre": "evaluar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 70.342,
+        "dur_ms": 0.027,
+        "error": null,
+        "attrs": {
+          "iteracion": 4,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "ejecutar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 72.868,
+        "dur_ms": 0.56,
+        "error": null,
+        "attrs": {
+          "iteracion": 4,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "verificar_cumplimiento",
+        "tipo": "herramienta",
+        "prof": 2,
+        "estado": "ok",
+        "inicio_ms": 72.951,
+        "dur_ms": 0.109,
+        "error": null,
+        "attrs": {
+          "paso": "G2",
+          "familia": "razonamiento",
+          "intento": 1
+        }
+      },
+      {
+        "nombre": "evaluar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 75.984,
+        "dur_ms": 0.067,
+        "error": null,
+        "attrs": {
+          "iteracion": 5,
+          "eventos": [
+            "incumplimiento_ges"
+          ]
+        }
+      },
+      {
+        "nombre": "planificar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 78.622,
+        "dur_ms": 0.426,
+        "error": null,
+        "attrs": {
+          "iteracion": 5,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "ejecutar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 81.787,
+        "dur_ms": 2.373,
+        "error": null,
+        "attrs": {
+          "iteracion": 5,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "crear_tarea",
+        "tipo": "herramienta",
+        "prof": 2,
+        "estado": "ok",
+        "inicio_ms": 81.876,
+        "dur_ms": 1.874,
+        "error": null,
+        "attrs": {
+          "paso": "G3",
+          "familia": "escritura",
+          "intento": 1
+        }
+      },
+      {
+        "nombre": "evaluar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 87.068,
+        "dur_ms": 0.028,
+        "error": null,
+        "attrs": {
+          "iteracion": 6,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "ejecutar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 89.857,
+        "dur_ms": 4.529,
+        "error": null,
+        "attrs": {
+          "iteracion": 6,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "buscar_normativa",
+        "tipo": "herramienta",
+        "prof": 2,
+        "estado": "ok",
+        "inicio_ms": 89.933,
+        "dur_ms": 3.953,
+        "error": null,
+        "attrs": {
+          "paso": "R4",
+          "familia": "consulta",
+          "intento": 1,
+          "cache": "miss",
+          "respaldo": true
+        }
+      },
+      {
+        "nombre": "evaluar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 97.8,
+        "dur_ms": 0.029,
+        "error": null,
+        "attrs": {
+          "iteracion": 7,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "ejecutar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 100.587,
+        "dur_ms": 2.88,
+        "error": null,
+        "attrs": {
+          "iteracion": 7,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "redactar_documento",
+        "tipo": "herramienta",
+        "prof": 2,
+        "estado": "ok",
+        "inicio_ms": 100.736,
+        "dur_ms": 2.338,
+        "error": null,
+        "attrs": {
+          "paso": "R5",
+          "familia": "escritura",
+          "intento": 1
+        }
+      },
+      {
+        "nombre": "evaluar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 106.256,
+        "dur_ms": 0.025,
+        "error": null,
+        "attrs": {
+          "iteracion": 8,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "ejecutar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 109.253,
+        "dur_ms": 4.796,
+        "error": null,
+        "attrs": {
+          "iteracion": 8,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "actualizar_estado_caso",
+        "tipo": "herramienta",
+        "prof": 2,
+        "estado": "ok",
+        "inicio_ms": 109.339,
+        "dur_ms": 4.295,
+        "error": null,
+        "attrs": {
+          "paso": "R6",
+          "familia": "escritura",
+          "intento": 1
+        }
+      },
+      {
+        "nombre": "evaluar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 116.901,
+        "dur_ms": 0.026,
+        "error": null,
+        "attrs": {
+          "iteracion": 9,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "cierre",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 119.651,
+        "dur_ms": 7.653,
+        "error": null,
+        "attrs": {
+          "iteracion": 9,
+          "eventos": []
+        }
+      }
+    ],
+    "falla_persistente_E3": [
+      {
+        "nombre": "sesion",
+        "tipo": "sesion",
+        "prof": 0,
+        "estado": "ok",
+        "inicio_ms": 0.0,
+        "dur_ms": 93.8,
+        "error": null,
+        "attrs": {
+          "estado_caso": "escalado",
+          "eventos": [
+            "reintento",
+            "reintento",
+            "herramienta_no_disponible",
+            "escalamiento_inmediato"
+          ]
+        }
+      },
+      {
+        "nombre": "ingreso",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 0.047,
+        "dur_ms": 0.066,
+        "error": null,
+        "attrs": {
+          "iteracion": 0,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "recuperar_contexto",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 1.946,
+        "dur_ms": 1.151,
+        "error": null,
+        "attrs": {
+          "iteracion": 0,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "planificar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 5.121,
+        "dur_ms": 0.043,
+        "error": null,
+        "attrs": {
+          "iteracion": 0,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "ejecutar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 7.259,
+        "dur_ms": 0.214,
+        "error": null,
+        "attrs": {
+          "iteracion": 0,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "registrar_caso",
+        "tipo": "herramienta",
+        "prof": 2,
+        "estado": "error",
+        "inicio_ms": 7.29,
+        "dur_ms": 0.079,
+        "error": "FalloSimulado: registrar_caso: servicio no disponible (falla simulada)",
+        "attrs": {
+          "paso": "R1",
+          "familia": "escritura",
+          "intento": 1
+        }
+      },
+      {
+        "nombre": "evaluar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 9.491,
+        "dur_ms": 0.017,
+        "error": null,
+        "attrs": {
+          "iteracion": 1,
+          "eventos": [
+            "reintento"
+          ]
+        }
+      },
+      {
+        "nombre": "planificar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 11.483,
+        "dur_ms": 0.031,
+        "error": null,
+        "attrs": {
+          "iteracion": 1,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "ejecutar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 13.468,
+        "dur_ms": 0.189,
+        "error": null,
+        "attrs": {
+          "iteracion": 1,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "registrar_caso",
+        "tipo": "herramienta",
+        "prof": 2,
+        "estado": "error",
+        "inicio_ms": 13.5,
+        "dur_ms": 0.082,
+        "error": "FalloSimulado: registrar_caso: servicio no disponible (falla simulada)",
+        "attrs": {
+          "paso": "R1",
+          "familia": "escritura",
+          "intento": 2
+        }
+      },
+      {
+        "nombre": "evaluar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 15.512,
+        "dur_ms": 0.017,
+        "error": null,
+        "attrs": {
+          "iteracion": 2,
+          "eventos": [
+            "reintento"
+          ]
+        }
+      },
+      {
+        "nombre": "planificar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 17.279,
+        "dur_ms": 0.025,
+        "error": null,
+        "attrs": {
+          "iteracion": 2,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "ejecutar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 19.311,
+        "dur_ms": 0.212,
+        "error": null,
+        "attrs": {
+          "iteracion": 2,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "registrar_caso",
+        "tipo": "herramienta",
+        "prof": 2,
+        "estado": "error",
+        "inicio_ms": 19.342,
+        "dur_ms": 0.097,
+        "error": "FalloSimulado: registrar_caso: servicio no disponible (falla simulada)",
+        "attrs": {
+          "paso": "R1",
+          "familia": "escritura",
+          "intento": 3
+        }
+      },
+      {
+        "nombre": "evaluar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 21.377,
+        "dur_ms": 0.018,
+        "error": null,
+        "attrs": {
+          "iteracion": 3,
+          "eventos": [
+            "herramienta_no_disponible"
+          ]
+        }
+      },
+      {
+        "nombre": "planificar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 23.358,
+        "dur_ms": 0.078,
+        "error": null,
+        "attrs": {
+          "iteracion": 3,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "ejecutar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 25.512,
+        "dur_ms": 1.772,
+        "error": null,
+        "attrs": {
+          "iteracion": 3,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "crear_tarea",
+        "tipo": "herramienta",
+        "prof": 2,
+        "estado": "ok",
+        "inicio_ms": 25.544,
+        "dur_ms": 1.644,
+        "error": null,
+        "attrs": {
+          "paso": "X1",
+          "familia": "escritura",
+          "intento": 1
+        }
+      },
+      {
+        "nombre": "evaluar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 29.442,
+        "dur_ms": 0.013,
+        "error": null,
+        "attrs": {
+          "iteracion": 4,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "ejecutar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 31.432,
+        "dur_ms": 0.251,
+        "error": null,
+        "attrs": {
+          "iteracion": 4,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "notificar_contingencia",
+        "tipo": "herramienta",
+        "prof": 2,
+        "estado": "ok",
+        "inicio_ms": 31.463,
+        "dur_ms": 0.155,
+        "error": null,
+        "attrs": {
+          "paso": "K1",
+          "familia": "escritura",
+          "intento": 1
+        }
+      },
+      {
+        "nombre": "evaluar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 33.692,
+        "dur_ms": 0.011,
+        "error": null,
+        "attrs": {
+          "iteracion": 5,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "ejecutar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 35.677,
+        "dur_ms": 3.639,
+        "error": null,
+        "attrs": {
+          "iteracion": 5,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "actualizar_estado_caso",
+        "tipo": "herramienta",
+        "prof": 2,
+        "estado": "ok",
+        "inicio_ms": 35.703,
+        "dur_ms": 3.506,
+        "error": null,
+        "attrs": {
+          "paso": "Z1",
+          "familia": "escritura",
+          "intento": 1
+        }
+      },
+      {
+        "nombre": "evaluar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 41.405,
+        "dur_ms": 0.032,
+        "error": null,
+        "attrs": {
+          "iteracion": 6,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "ejecutar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 43.452,
+        "dur_ms": 0.136,
+        "error": null,
+        "attrs": {
+          "iteracion": 6,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "calcular_plazo",
+        "tipo": "herramienta",
+        "prof": 2,
+        "estado": "ok",
+        "inicio_ms": 43.479,
+        "dur_ms": 0.028,
+        "error": null,
+        "attrs": {
+          "paso": "R2",
+          "familia": "razonamiento",
+          "intento": 1
+        }
+      },
+      {
+        "nombre": "evaluar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 45.616,
+        "dur_ms": 0.011,
+        "error": null,
+        "attrs": {
+          "iteracion": 7,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "ejecutar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 47.647,
+        "dur_ms": 0.146,
+        "error": null,
+        "attrs": {
+          "iteracion": 7,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "evaluar_prioridad",
+        "tipo": "herramienta",
+        "prof": 2,
+        "estado": "ok",
+        "inicio_ms": 47.678,
+        "dur_ms": 0.03,
+        "error": null,
+        "attrs": {
+          "paso": "R3",
+          "familia": "razonamiento",
+          "intento": 1
+        }
+      },
+      {
+        "nombre": "evaluar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 49.803,
+        "dur_ms": 0.011,
+        "error": null,
+        "attrs": {
+          "iteracion": 8,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "ejecutar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 51.672,
+        "dur_ms": 1.95,
+        "error": null,
+        "attrs": {
+          "iteracion": 8,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "buscar_normativa",
+        "tipo": "herramienta",
+        "prof": 2,
+        "estado": "ok",
+        "inicio_ms": 51.694,
+        "dur_ms": 1.815,
+        "error": null,
+        "attrs": {
+          "paso": "T1",
+          "familia": "consulta",
+          "intento": 1,
+          "cache": "miss",
+          "respaldo": true
+        }
+      },
+      {
+        "nombre": "evaluar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 55.715,
+        "dur_ms": 0.017,
+        "error": null,
+        "attrs": {
+          "iteracion": 9,
+          "eventos": [
+            "escalamiento_inmediato"
+          ]
+        }
+      },
+      {
+        "nombre": "planificar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 57.826,
+        "dur_ms": 0.053,
+        "error": null,
+        "attrs": {
+          "iteracion": 9,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "ejecutar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 59.922,
+        "dur_ms": 1.955,
+        "error": null,
+        "attrs": {
+          "iteracion": 9,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "crear_tarea",
+        "tipo": "herramienta",
+        "prof": 2,
+        "estado": "ok",
+        "inicio_ms": 59.952,
+        "dur_ms": 1.822,
+        "error": null,
+        "attrs": {
+          "paso": "E1",
+          "familia": "escritura",
+          "intento": 1
+        }
+      },
+      {
+        "nombre": "evaluar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 64.033,
+        "dur_ms": 0.012,
+        "error": null,
+        "attrs": {
+          "iteracion": 10,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "ejecutar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 66.111,
+        "dur_ms": 2.179,
+        "error": null,
+        "attrs": {
+          "iteracion": 10,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "redactar_documento",
+        "tipo": "herramienta",
+        "prof": 2,
+        "estado": "ok",
+        "inicio_ms": 66.145,
+        "dur_ms": 2.031,
+        "error": null,
+        "attrs": {
+          "paso": "E2",
+          "familia": "escritura",
+          "intento": 1
+        }
+      },
+      {
+        "nombre": "evaluar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 70.378,
+        "dur_ms": 0.013,
+        "error": null,
+        "attrs": {
+          "iteracion": 11,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "ejecutar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 72.523,
+        "dur_ms": 0.139,
+        "error": null,
+        "attrs": {
+          "iteracion": 11,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "buscar_normativa",
+        "tipo": "herramienta",
+        "prof": 2,
+        "estado": "ok",
+        "inicio_ms": 72.549,
+        "dur_ms": 0.013,
+        "error": null,
+        "attrs": {
+          "paso": "R4",
+          "familia": "consulta",
+          "intento": 1,
+          "cache": "hit",
+          "respaldo": true
+        }
+      },
+      {
+        "nombre": "evaluar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 74.935,
+        "dur_ms": 0.011,
+        "error": null,
+        "attrs": {
+          "iteracion": 12,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "ejecutar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 77.141,
+        "dur_ms": 1.973,
+        "error": null,
+        "attrs": {
+          "iteracion": 12,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "redactar_documento",
+        "tipo": "herramienta",
+        "prof": 2,
+        "estado": "ok",
+        "inicio_ms": 77.174,
+        "dur_ms": 1.839,
+        "error": null,
+        "attrs": {
+          "paso": "R5",
+          "familia": "escritura",
+          "intento": 1
+        }
+      },
+      {
+        "nombre": "evaluar",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 81.366,
+        "dur_ms": 0.012,
+        "error": null,
+        "attrs": {
+          "iteracion": 13,
+          "eventos": []
+        }
+      },
+      {
+        "nombre": "cierre",
+        "tipo": "nodo",
+        "prof": 1,
+        "estado": "ok",
+        "inicio_ms": 84.026,
+        "dur_ms": 7.178,
+        "error": null,
+        "attrs": {
+          "iteracion": 13,
+          "eventos": []
+        }
+      }
+    ]
+  }
+}

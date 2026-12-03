@@ -1,0 +1,37 @@
+{
+  "original": {
+    "recall@4": 1.0,
+    "cobertura_dato_clave": 0.947,
+    "precision_citas": 1.0,
+    "abstencion_correcta": "3/3",
+    "latencia_media_ms": 1.36
+  },
+  "typos": {
+    "recall@4": 1.0,
+    "cobertura_dato_clave": 0.947,
+    "precision_citas": 1.0,
+    "abstencion_correcta": "3/3",
+    "latencia_media_ms": 1.2
+  },
+  "informal": {
+    "recall@4": 1.0,
+    "cobertura_dato_clave": 0.947,
+    "precision_citas": 1.0,
+    "abstencion_correcta": "3/3",
+    "latencia_media_ms": 1.17
+  },
+  "mayusculas": {
+    "recall@4": 1.0,
+    "cobertura_dato_clave": 0.947,
+    "precision_citas": 1.0,
+    "abstencion_correcta": "3/3",
+    "latencia_media_ms": 1.18
+  },
+  "pii_extra": {
+    "recall@4": 1.0,
+    "cobertura_dato_clave": 0.947,
+    "precision_citas": 1.0,
+    "abstencion_correcta": "3/3",
+    "latencia_media_ms": 1.22
+  }
+}

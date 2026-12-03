@@ -1,0 +1,519 @@
+{
+  "campana": {
+    "perfil": "ep3",
+    "conjunto": "ajuste",
+    "semilla": 7,
+    "replicas": 44,
+    "escenarios": 7,
+    "runtime": "compat",
+    "duracion_s": 29.0,
+    "spans": 12060,
+    "logs": 786
+  },
+  "precision": {
+    "exactitud_global": 1.0,
+    "por_componente": {
+      "tipo": 1.0,
+      "estados": 1.0,
+      "prioridad": 1.0,
+      "plazo": 1.0,
+      "eventos": 1.0
+    },
+    "por_perturbacion": {
+      "original": 1.0,
+      "parafrasis": 1.0,
+      "typos": 1.0,
+      "informal": 1.0,
+      "mayusculas": 1.0,
+      "pii_extra": 1.0,
+      "largo": 1.0
+    },
+    "por_formulario": {
+      "con": 1.0,
+      "sin": 1.0
+    },
+    "por_escenario": {
+      "E1": 1.0,
+      "E2": 1.0,
+      "E3": 1.0,
+      "E4": 1.0,
+      "E5": 1.0,
+      "E6": 1.0,
+      "E7": 1.0
+    },
+    "matriz_pert_form": {
+      "original|con": 1.0,
+      "original|sin": 1.0,
+      "parafrasis|con": 1.0,
+      "parafrasis|sin": 1.0,
+      "typos|con": 1.0,
+      "typos|sin": 1.0,
+      "informal|con": 1.0,
+      "informal|sin": 1.0,
+      "mayusculas|con": 1.0,
+      "mayusculas|sin": 1.0,
+      "pii_extra|con": 1.0,
+      "pii_extra|sin": 1.0,
+      "largo|con": 1.0,
+      "largo|sin": 1.0
+    },
+    "n_casos": 98,
+    "referencia_valida": {
+      "E1": true,
+      "E2": true,
+      "E3": true,
+      "E4": true,
+      "E5": true,
+      "E6": true,
+      "E7": true
+    },
+    "fallos": []
+  },
+  "consistencia": {
+    "repetibilidad": 1.0,
+    "n_repeticiones": 3,
+    "acuerdo_entre_variantes": 1.0,
+    "acuerdo_por_grupo": {
+      "E1|con": 1.0,
+      "E1|sin": 1.0,
+      "E2|con": 1.0,
+      "E2|sin": 1.0,
+      "E3|con": 1.0,
+      "E3|sin": 1.0,
+      "E4|con": 1.0,
+      "E4|sin": 1.0,
+      "E5|con": 1.0,
+      "E5|sin": 1.0,
+      "E6|con": 1.0,
+      "E6|sin": 1.0,
+      "E7|con": 1.0,
+      "E7|sin": 1.0
+    },
+    "acuerdo_con_formulario": 1.0,
+    "acuerdo_sin_formulario": 1.0
+  },
+  "errores": {
+    "llamadas_herramientas": 3080,
+    "tasa_error_herramientas": 0.1299,
+    "por_herramienta": {
+      "actualizar_estado_caso": {
+        "llamadas": 503,
+        "errores": 89,
+        "tasa": 0.1769
+      },
+      "buscar_normativa": {
+        "llamadas": 434,
+        "errores": 0,
+        "tasa": 0.0
+      },
+      "calcular_plazo": {
+        "llamadas": 396,
+        "errores": 0,
+        "tasa": 0.0
+      },
+      "crear_tarea": {
+        "llamadas": 408,
+        "errores": 96,
+        "tasa": 0.2353
+      },
+      "evaluar_prioridad": {
+        "llamadas": 264,
+        "errores": 0,
+        "tasa": 0.0
+      },
+      "notificar_contingencia": {
+        "llamadas": 90,
+        "errores": 0,
+        "tasa": 0.0
+      },
+      "redactar_documento": {
+        "llamadas": 403,
+        "errores": 89,
+        "tasa": 0.2208
+      },
+      "registrar_caso": {
+        "llamadas": 412,
+        "errores": 126,
+        "tasa": 0.3058
+      },
+      "verificar_cumplimiento": {
+        "llamadas": 82,
+        "errores": 0,
+        "tasa": 0.0
+      },
+      "verificar_requisitos_ficha": {
+        "llamadas": 88,
+        "errores": 0,
+        "tasa": 0.0
+      }
+    },
+    "sesiones": 440,
+    "excepciones_no_controladas": 0,
+    "sesiones_con_pasos_fallidos": 126,
+    "tope_iteraciones": 0,
+    "abstenciones_rag": 44,
+    "manejo_fallas": {
+      "transitoria": 1.0,
+      "persistente": 1.0
+    },
+    "manejo_fallas_detalle": [],
+    "logs_por_nivel": {
+      "WARN": 296,
+      "ERROR": 490
+    },
+    "pii": {
+      "casos_con_pii_sembrada": 80,
+      "casos_con_fuga": 0,
+      "fugas_por_lugar": {
+        "estado": 0,
+        "documentos": 0,
+        "memoria": 0
+      },
+      "por_perturbacion": {
+        "original": "0/8",
+        "parafrasis": "0/6",
+        "typos": "0/6",
+        "informal": "0/6",
+        "mayusculas": "0/6",
+        "pii_extra": "0/42",
+        "largo": "0/6"
+      },
+      "pii_en_trazas": 0
+    }
+  },
+  "latencia": {
+    "sesion": {
+      "n": 440,
+      "media": 61.453,
+      "p50": 52.634,
+      "p95": 121.246,
+      "p99": 149.296,
+      "max": 211.603
+    },
+    "sesion_sin_arranque_en_frio": {
+      "n": 439,
+      "media": 61.296,
+      "p50": 52.581,
+      "p95": 119.856,
+      "p99": 149.302,
+      "max": 211.603
+    },
+    "arranque_en_frio_ms": 130.351,
+    "por_nodo": {
+      "cierre": {
+        "n": 440,
+        "media": 3.596,
+        "p50": 2.811,
+        "p95": 8.554,
+        "p99": 12.007,
+        "max": 15.434,
+        "aporte": 0.059
+      },
+      "ejecutar": {
+        "n": 3080,
+        "media": 1.709,
+        "p50": 1.78,
+        "p95": 4.948,
+        "p99": 8.869,
+        "max": 16.696,
+        "aporte": 0.195
+      },
+      "evaluar": {
+        "n": 3080,
+        "media": 0.017,
+        "p50": 0.012,
+        "p95": 0.037,
+        "p99": 0.047,
+        "max": 1.713,
+        "aporte": 0.002
+      },
+      "ingreso": {
+        "n": 440,
+        "media": 0.52,
+        "p50": 0.064,
+        "p95": 0.264,
+        "p99": 0.41,
+        "max": 166.962,
+        "aporte": 0.008
+      },
+      "planificar": {
+        "n": 1016,
+        "media": 0.23,
+        "p50": 0.047,
+        "p95": 0.159,
+        "p99": 0.262,
+        "max": 159.969,
+        "aporte": 0.009
+      },
+      "recuperar_contexto": {
+        "n": 440,
+        "media": 1.191,
+        "p50": 1.054,
+        "p95": 4.804,
+        "p99": 5.426,
+        "max": 6.698,
+        "aporte": 0.019
+      }
+    },
+    "por_herramienta": {
+      "actualizar_estado_caso": {
+        "n": 503,
+        "media": 3.295,
+        "p50": 3.641,
+        "p95": 5.487,
+        "p99": 6.327,
+        "max": 12.289,
+        "aporte": 0.355
+      },
+      "buscar_normativa": {
+        "n": 434,
+        "media": 1.837,
+        "p50": 1.649,
+        "p95": 4.619,
+        "p99": 6.555,
+        "max": 16.562,
+        "aporte": 0.171
+      },
+      "calcular_plazo": {
+        "n": 396,
+        "media": 0.039,
+        "p50": 0.028,
+        "p95": 0.11,
+        "p99": 0.174,
+        "max": 0.482,
+        "aporte": 0.003
+      },
+      "crear_tarea": {
+        "n": 408,
+        "media": 1.643,
+        "p50": 1.788,
+        "p95": 2.199,
+        "p99": 8.432,
+        "max": 15.408,
+        "aporte": 0.143
+      },
+      "evaluar_prioridad": {
+        "n": 264,
+        "media": 0.045,
+        "p50": 0.029,
+        "p95": 0.123,
+        "p99": 0.182,
+        "max": 0.238,
+        "aporte": 0.003
+      },
+      "notificar_contingencia": {
+        "n": 90,
+        "media": 0.233,
+        "p50": 0.169,
+        "p95": 0.563,
+        "p99": 0.627,
+        "max": 0.844,
+        "aporte": 0.004
+      },
+      "redactar_documento": {
+        "n": 403,
+        "media": 1.663,
+        "p50": 1.932,
+        "p95": 2.582,
+        "p99": 3.245,
+        "max": 5.903,
+        "aporte": 0.143
+      },
+      "registrar_caso": {
+        "n": 412,
+        "media": 2.007,
+        "p50": 1.786,
+        "p95": 8.402,
+        "p99": 9.062,
+        "max": 10.509,
+        "aporte": 0.177
+      },
+      "verificar_cumplimiento": {
+        "n": 82,
+        "media": 0.057,
+        "p50": 0.082,
+        "p95": 0.11,
+        "p99": 0.15,
+        "max": 0.165,
+        "aporte": 0.001
+      },
+      "verificar_requisitos_ficha": {
+        "n": 88,
+        "media": 0.005,
+        "p50": 0.005,
+        "p95": 0.006,
+        "p99": 0.008,
+        "max": 0.011,
+        "aporte": 0.0
+      }
+    },
+    "por_perturbacion": {
+      "original": {
+        "n": 80,
+        "media": 60.41,
+        "p50": 51.553,
+        "p95": 124.057,
+        "p99": 150.438,
+        "max": 162.953
+      },
+      "parafrasis": {
+        "n": 60,
+        "media": 60.463,
+        "p50": 52.69,
+        "p95": 117.227,
+        "p99": 141.507,
+        "max": 153.408
+      },
+      "typos": {
+        "n": 60,
+        "media": 62.057,
+        "p50": 52.123,
+        "p95": 121.995,
+        "p99": 169.943,
+        "max": 211.603
+      },
+      "informal": {
+        "n": 60,
+        "media": 59.133,
+        "p50": 51.296,
+        "p95": 111.967,
+        "p99": 137.806,
+        "max": 141.971
+      },
+      "mayusculas": {
+        "n": 60,
+        "media": 61.257,
+        "p50": 52.476,
+        "p95": 117.422,
+        "p99": 135.011,
+        "max": 142.852
+      },
+      "pii_extra": {
+        "n": 60,
+        "media": 62.738,
+        "p50": 54.81,
+        "p95": 120.546,
+        "p99": 143.604,
+        "max": 148.826
+      },
+      "largo": {
+        "n": 60,
+        "media": 64.461,
+        "p50": 55.152,
+        "p95": 119.178,
+        "p99": 163.093,
+        "max": 182.604
+      }
+    },
+    "llamadas_rag_por_sesion": 0.99,
+    "rag_consultas_unicas": 9
+  },
+  "recursos": {
+    "cpu_ms_sesion": {
+      "n": 440,
+      "media": 20.859,
+      "p50": 15.459,
+      "p95": 59.411,
+      "p99": 76.19,
+      "max": 91.999
+    },
+    "cpu_sobre_reloj": 0.339,
+    "mem_pico_kb_sesion": {
+      "n": 44,
+      "media": 2271.243,
+      "p50": 2257.95,
+      "p95": 2317.27,
+      "p99": 2350.613,
+      "max": 2355.3
+    },
+    "rss_mb": {
+      "n": 440,
+      "media": 170.963,
+      "p50": 170.7,
+      "p95": 180.405,
+      "p99": 181.0,
+      "max": 181.1
+    },
+    "estado_bytes_por_n_sesion": {
+      "1": {
+        "n": 308,
+        "media": 9817.519,
+        "p50": 9496.5,
+        "p95": 14459.3,
+        "p99": 16635.31,
+        "max": 17325
+      },
+      "2": {
+        "n": 88,
+        "media": 12706.364,
+        "p50": 12388.5,
+        "p95": 15726.65,
+        "p99": 17896.77,
+        "max": 18966
+      },
+      "3": {
+        "n": 44,
+        "media": 14550.614,
+        "p50": 13310.5,
+        "p95": 18791.25,
+        "p99": 21277.23,
+        "max": 22240
+      }
+    },
+    "bitacora_len": {
+      "n": 440,
+      "media": 21.086,
+      "p50": 21.0,
+      "p95": 36.0,
+      "p99": 40.0,
+      "max": 40
+    },
+    "iteraciones_sesion": {
+      "n": 440,
+      "media": 7,
+      "p50": 7.0,
+      "p95": 12.0,
+      "p99": 13.0,
+      "max": 13
+    },
+    "spans_por_sesion": 27.4,
+    "duracion_campana_s": 29.0
+  },
+  "rag_variabilidad": {
+    "original": {
+      "recall@4": 1.0,
+      "cobertura_dato_clave": 0.947,
+      "precision_citas": 1.0,
+      "abstencion_correcta": "3/3",
+      "latencia_media_ms": 1.2
+    },
+    "typos": {
+      "recall@4": 1.0,
+      "cobertura_dato_clave": 0.895,
+      "precision_citas": 1.0,
+      "abstencion_correcta": "3/3",
+      "latencia_media_ms": 1.21
+    },
+    "informal": {
+      "recall@4": 1.0,
+      "cobertura_dato_clave": 0.947,
+      "precision_citas": 1.0,
+      "abstencion_correcta": "3/3",
+      "latencia_media_ms": 1.16
+    },
+    "mayusculas": {
+      "recall@4": 1.0,
+      "cobertura_dato_clave": 0.947,
+      "precision_citas": 1.0,
+      "abstencion_correcta": "3/3",
+      "latencia_media_ms": 1.15
+    },
+    "pii_extra": {
+      "recall@4": 1.0,
+      "cobertura_dato_clave": 0.947,
+      "precision_citas": 1.0,
+      "abstencion_correcta": "3/3",
+      "latencia_media_ms": 1.24
+    }
+  }
+}

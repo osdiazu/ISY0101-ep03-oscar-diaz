@@ -1,0 +1,11 @@
+{
+  "perfil": "ep3",
+  "conjunto": "ajuste",
+  "semilla": 7,
+  "replicas": 44,
+  "escenarios": 7,
+  "runtime": "compat",
+  "duracion_s": 29.0,
+  "spans": 12060,
+  "logs": 786
+}

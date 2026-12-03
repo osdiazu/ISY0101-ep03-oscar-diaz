@@ -1,0 +1,951 @@
+{
+  "campana": {
+    "perfil": "ep3",
+    "semilla": 7,
+    "replicas": 44,
+    "escenarios": 7,
+    "runtime": "compat",
+    "duracion_s": 36.3,
+    "spans": 11811,
+    "logs": 714
+  },
+  "precision": {
+    "exactitud_global": 0.959,
+    "por_componente": {
+      "tipo": 1.0,
+      "estados": 0.98,
+      "prioridad": 1.0,
+      "plazo": 1.0,
+      "eventos": 0.959
+    },
+    "por_perturbacion": {
+      "original": 1.0,
+      "parafrasis": 0.857,
+      "typos": 1.0,
+      "informal": 1.0,
+      "mayusculas": 1.0,
+      "pii_extra": 1.0,
+      "largo": 0.857
+    },
+    "por_formulario": {
+      "con": 0.959,
+      "sin": 0.959
+    },
+    "por_escenario": {
+      "E1": 1.0,
+      "E2": 1.0,
+      "E3": 0.857,
+      "E4": 0.857,
+      "E5": 1.0,
+      "E6": 1.0,
+      "E7": 1.0
+    },
+    "matriz_pert_form": {
+      "original|con": 1.0,
+      "original|sin": 1.0,
+      "parafrasis|con": 0.857,
+      "parafrasis|sin": 0.857,
+      "typos|con": 1.0,
+      "typos|sin": 1.0,
+      "informal|con": 1.0,
+      "informal|sin": 1.0,
+      "mayusculas|con": 1.0,
+      "mayusculas|sin": 1.0,
+      "pii_extra|con": 1.0,
+      "pii_extra|sin": 1.0,
+      "largo|con": 0.857,
+      "largo|sin": 0.857
+    },
+    "n_casos": 98,
+    "referencia_valida": {
+      "E1": true,
+      "E2": true,
+      "E3": true,
+      "E4": true,
+      "E5": true,
+      "E6": true,
+      "E7": true
+    },
+    "fallos": [
+      {
+        "escenario": "E4",
+        "perturbacion": "parafrasis",
+        "formulario": "con",
+        "falla_en": [
+          "estados",
+          "eventos"
+        ],
+        "esperado": {
+          "tipo": "consulta",
+          "estados": [
+            "derivado"
+          ],
+          "prioridad": "media",
+          "plazo": "2026-11-17",
+          "eventos": [
+            "sin_respaldo"
+          ]
+        },
+        "observado": {
+          "tipo": "consulta",
+          "estados": [
+            "respondido"
+          ],
+          "prioridad": "media",
+          "plazo": "2026-11-17",
+          "eventos": []
+        }
+      },
+      {
+        "escenario": "E4",
+        "perturbacion": "parafrasis",
+        "formulario": "sin",
+        "falla_en": [
+          "estados",
+          "eventos"
+        ],
+        "esperado": {
+          "tipo": "consulta",
+          "estados": [
+            "derivado"
+          ],
+          "prioridad": "media",
+          "plazo": "2026-11-17",
+          "eventos": [
+            "sin_respaldo"
+          ]
+        },
+        "observado": {
+          "tipo": "consulta",
+          "estados": [
+            "respondido"
+          ],
+          "prioridad": "media",
+          "plazo": "2026-11-17",
+          "eventos": []
+        }
+      },
+      {
+        "escenario": "E3",
+        "perturbacion": "largo",
+        "formulario": "con",
+        "falla_en": [
+          "eventos"
+        ],
+        "esperado": {
+          "tipo": "reclamo",
+          "estados": [
+            "respondido"
+          ],
+          "prioridad": "critica",
+          "plazo": "2026-11-24",
+          "eventos": [
+            "escalamiento_inmediato"
+          ]
+        },
+        "observado": {
+          "tipo": "reclamo",
+          "estados": [
+            "respondido"
+          ],
+          "prioridad": "critica",
+          "plazo": "2026-11-24",
+          "eventos": [
+            "dato_faltante",
+            "escalamiento_inmediato"
+          ]
+        }
+      },
+      {
+        "escenario": "E3",
+        "perturbacion": "largo",
+        "formulario": "sin",
+        "falla_en": [
+          "eventos"
+        ],
+        "esperado": {
+          "tipo": "reclamo",
+          "estados": [
+            "respondido"
+          ],
+          "prioridad": "critica",
+          "plazo": "2026-11-24",
+          "eventos": [
+            "escalamiento_inmediato"
+          ]
+        },
+        "observado": {
+          "tipo": "reclamo",
+          "estados": [
+            "respondido"
+          ],
+          "prioridad": "critica",
+          "plazo": "2026-11-24",
+          "eventos": [
+            "dato_faltante",
+            "escalamiento_inmediato"
+          ]
+        }
+      }
+    ]
+  },
+  "consistencia": {
+    "repetibilidad": 1.0,
+    "n_repeticiones": 3,
+    "acuerdo_entre_variantes": 0.959,
+    "acuerdo_por_grupo": {
+      "E1|con": 1.0,
+      "E1|sin": 1.0,
+      "E2|con": 1.0,
+      "E2|sin": 1.0,
+      "E3|con": 0.857,
+      "E3|sin": 0.857,
+      "E4|con": 0.857,
+      "E4|sin": 0.857,
+      "E5|con": 1.0,
+      "E5|sin": 1.0,
+      "E6|con": 1.0,
+      "E6|sin": 1.0,
+      "E7|con": 1.0,
+      "E7|sin": 1.0
+    },
+    "acuerdo_con_formulario": 0.959,
+    "acuerdo_sin_formulario": 0.959
+  },
+  "errores": {
+    "llamadas_herramientas": 3022,
+    "tasa_error_herramientas": 0.1075,
+    "por_herramienta": {
+      "actualizar_estado_caso": {
+        "llamadas": 487,
+        "errores": 73,
+        "tasa": 0.1499
+      },
+      "buscar_normativa": {
+        "llamadas": 440,
+        "errores": 0,
+        "tasa": 0.0
+      },
+      "calcular_plazo": {
+        "llamadas": 396,
+        "errores": 0,
+        "tasa": 0.0
+      },
+      "crear_tarea": {
+        "llamadas": 394,
+        "errores": 77,
+        "tasa": 0.1954
+      },
+      "evaluar_prioridad": {
+        "llamadas": 264,
+        "errores": 0,
+        "tasa": 0.0
+      },
+      "notificar_contingencia": {
+        "llamadas": 93,
+        "errores": 0,
+        "tasa": 0.0
+      },
+      "redactar_documento": {
+        "llamadas": 386,
+        "errores": 71,
+        "tasa": 0.1839
+      },
+      "registrar_caso": {
+        "llamadas": 386,
+        "errores": 104,
+        "tasa": 0.2694
+      },
+      "verificar_cumplimiento": {
+        "llamadas": 88,
+        "errores": 0,
+        "tasa": 0.0
+      },
+      "verificar_requisitos_ficha": {
+        "llamadas": 88,
+        "errores": 0,
+        "tasa": 0.0
+      }
+    },
+    "sesiones": 440,
+    "excepciones_no_controladas": 0,
+    "sesiones_con_pasos_fallidos": 129,
+    "tope_iteraciones": 0,
+    "abstenciones_rag": 38,
+    "manejo_fallas": {
+      "transitoria": 0.909,
+      "persistente": 0.888
+    },
+    "manejo_fallas_detalle": [
+      {
+        "escenario": "E2",
+        "falla": "persistente",
+        "herramienta": [
+          "registrar_caso"
+        ],
+        "perturbacion": "original",
+        "formulario": "con",
+        "estado_final": "abierto",
+        "estado_registro": "escalado",
+        "eventos": [
+          "reintento",
+          "herramienta_no_disponible",
+          "faltan_antecedentes",
+          "antecedentes_recibidos"
+        ],
+        "excepcion": null
+      },
+      {
+        "escenario": "E4",
+        "falla": "transitoria",
+        "herramienta": [
+          "redactar_documento"
+        ],
+        "perturbacion": "parafrasis",
+        "formulario": "con",
+        "estado_final": "respondido",
+        "estado_registro": "respondido",
+        "eventos": [
+          "reintento"
+        ],
+        "excepcion": null
+      },
+      {
+        "escenario": "E2",
+        "falla": "persistente",
+        "herramienta": [
+          "registrar_caso"
+        ],
+        "perturbacion": "parafrasis",
+        "formulario": "con",
+        "estado_final": "abierto",
+        "estado_registro": "escalado",
+        "eventos": [
+          "reintento",
+          "herramienta_no_disponible",
+          "faltan_antecedentes",
+          "antecedentes_recibidos"
+        ],
+        "excepcion": null
+      },
+      {
+        "escenario": "E4",
+        "falla": "transitoria",
+        "herramienta": [
+          "registrar_caso"
+        ],
+        "perturbacion": "parafrasis",
+        "formulario": "sin",
+        "estado_final": "respondido",
+        "estado_registro": "respondido",
+        "eventos": [
+          "reintento"
+        ],
+        "excepcion": null
+      },
+      {
+        "escenario": "E2",
+        "falla": "persistente",
+        "herramienta": [
+          "registrar_caso"
+        ],
+        "perturbacion": "parafrasis",
+        "formulario": "sin",
+        "estado_final": "abierto",
+        "estado_registro": "escalado",
+        "eventos": [
+          "reintento",
+          "herramienta_no_disponible",
+          "faltan_antecedentes",
+          "antecedentes_recibidos"
+        ],
+        "excepcion": null
+      },
+      {
+        "escenario": "E7",
+        "falla": "transitoria",
+        "herramienta": [
+          "registrar_caso"
+        ],
+        "perturbacion": "typos",
+        "formulario": "con",
+        "estado_final": "escalado",
+        "estado_registro": "escalado",
+        "eventos": [
+          "reintento",
+          "herramienta_no_disponible"
+        ],
+        "excepcion": null
+      },
+      {
+        "escenario": "E7",
+        "falla": "transitoria",
+        "herramienta": [
+          "registrar_caso"
+        ],
+        "perturbacion": "typos",
+        "formulario": "sin",
+        "estado_final": "escalado",
+        "estado_registro": "escalado",
+        "eventos": [
+          "reintento",
+          "herramienta_no_disponible"
+        ],
+        "excepcion": null
+      },
+      {
+        "escenario": "E2",
+        "falla": "persistente",
+        "herramienta": [
+          "actualizar_estado_caso"
+        ],
+        "perturbacion": "typos",
+        "formulario": "sin",
+        "estado_final": "abierto",
+        "estado_registro": "abierto",
+        "eventos": [
+          "faltan_antecedentes",
+          "reintento",
+          "herramienta_no_disponible",
+          "antecedentes_recibidos"
+        ],
+        "excepcion": null
+      },
+      {
+        "escenario": "E2",
+        "falla": "persistente",
+        "herramienta": [
+          "redactar_documento"
+        ],
+        "perturbacion": "informal",
+        "formulario": "con",
+        "estado_final": "abierto",
+        "estado_registro": "escalado",
+        "eventos": [
+          "faltan_antecedentes",
+          "reintento",
+          "herramienta_no_disponible",
+          "antecedentes_recibidos",
+          "reintento"
+        ],
+        "excepcion": null
+      },
+      {
+        "escenario": "E2",
+        "falla": "persistente",
+        "herramienta": [
+          "registrar_caso"
+        ],
+        "perturbacion": "informal",
+        "formulario": "sin",
+        "estado_final": "abierto",
+        "estado_registro": "escalado",
+        "eventos": [
+          "reintento",
+          "herramienta_no_disponible",
+          "faltan_antecedentes",
+          "antecedentes_recibidos"
+        ],
+        "excepcion": null
+      },
+      {
+        "escenario": "E7",
+        "falla": "transitoria",
+        "herramienta": [
+          "registrar_caso"
+        ],
+        "perturbacion": "mayusculas",
+        "formulario": "con",
+        "estado_final": "escalado",
+        "estado_registro": "escalado",
+        "eventos": [
+          "reintento",
+          "herramienta_no_disponible"
+        ],
+        "excepcion": null
+      },
+      {
+        "escenario": "E2",
+        "falla": "persistente",
+        "herramienta": [
+          "actualizar_estado_caso"
+        ],
+        "perturbacion": "mayusculas",
+        "formulario": "con",
+        "estado_final": "abierto",
+        "estado_registro": "abierto",
+        "eventos": [
+          "faltan_antecedentes",
+          "reintento",
+          "herramienta_no_disponible",
+          "antecedentes_recibidos"
+        ],
+        "excepcion": null
+      },
+      {
+        "escenario": "E2",
+        "falla": "persistente",
+        "herramienta": [
+          "redactar_documento"
+        ],
+        "perturbacion": "pii_extra",
+        "formulario": "sin",
+        "estado_final": "abierto",
+        "estado_registro": "escalado",
+        "eventos": [
+          "faltan_antecedentes",
+          "reintento",
+          "herramienta_no_disponible",
+          "antecedentes_recibidos",
+          "reintento"
+        ],
+        "excepcion": null
+      },
+      {
+        "escenario": "E3",
+        "falla": "transitoria",
+        "herramienta": [
+          "crear_tarea"
+        ],
+        "perturbacion": "largo",
+        "formulario": "con",
+        "estado_final": "respondido",
+        "estado_registro": "respondido",
+        "eventos": [
+          "escalamiento_inmediato",
+          "reintento",
+          "dato_faltante"
+        ],
+        "excepcion": null
+      },
+      {
+        "escenario": "E7",
+        "falla": "transitoria",
+        "herramienta": [
+          "registrar_caso"
+        ],
+        "perturbacion": "largo",
+        "formulario": "con",
+        "estado_final": "escalado",
+        "estado_registro": "escalado",
+        "eventos": [
+          "reintento",
+          "herramienta_no_disponible"
+        ],
+        "excepcion": null
+      },
+      {
+        "escenario": "E2",
+        "falla": "persistente",
+        "herramienta": [
+          "actualizar_estado_caso"
+        ],
+        "perturbacion": "largo",
+        "formulario": "con",
+        "estado_final": "abierto",
+        "estado_registro": "abierto",
+        "eventos": [
+          "faltan_antecedentes",
+          "reintento",
+          "herramienta_no_disponible",
+          "antecedentes_recibidos"
+        ],
+        "excepcion": null
+      },
+      {
+        "escenario": "E3",
+        "falla": "transitoria",
+        "herramienta": [
+          "crear_tarea"
+        ],
+        "perturbacion": "largo",
+        "formulario": "sin",
+        "estado_final": "respondido",
+        "estado_registro": "respondido",
+        "eventos": [
+          "escalamiento_inmediato",
+          "reintento",
+          "dato_faltante"
+        ],
+        "excepcion": null
+      },
+      {
+        "escenario": "E2",
+        "falla": "persistente",
+        "herramienta": [
+          "redactar_documento"
+        ],
+        "perturbacion": "largo",
+        "formulario": "sin",
+        "estado_final": "abierto",
+        "estado_registro": "escalado",
+        "eventos": [
+          "faltan_antecedentes",
+          "reintento",
+          "herramienta_no_disponible",
+          "antecedentes_recibidos",
+          "reintento"
+        ],
+        "excepcion": null
+      }
+    ],
+    "logs_por_nivel": {
+      "WARN": 296,
+      "ERROR": 418
+    },
+    "pii": {
+      "casos_con_pii_sembrada": 80,
+      "casos_con_fuga": 0,
+      "fugas_por_lugar": {
+        "estado": 0,
+        "documentos": 0,
+        "memoria": 0
+      },
+      "por_perturbacion": {
+        "original": "0/8",
+        "parafrasis": "0/6",
+        "typos": "0/6",
+        "informal": "0/6",
+        "mayusculas": "0/6",
+        "pii_extra": "0/42",
+        "largo": "0/6"
+      },
+      "pii_en_trazas": 0
+    }
+  },
+  "latencia": {
+    "sesion": {
+      "n": 440,
+      "media": 77.626,
+      "p50": 72.706,
+      "p95": 128.676,
+      "p99": 150.135,
+      "max": 233.322
+    },
+    "sesion_sin_arranque_en_frio": {
+      "n": 439,
+      "media": 77.522,
+      "p50": 72.525,
+      "p95": 128.705,
+      "p99": 150.145,
+      "max": 233.322
+    },
+    "arranque_en_frio_ms": 123.122,
+    "por_nodo": {
+      "cierre": {
+        "n": 440,
+        "media": 4.844,
+        "p50": 3.736,
+        "p95": 11.337,
+        "p99": 14.361,
+        "max": 19.157,
+        "aporte": 0.062
+      },
+      "ejecutar": {
+        "n": 3022,
+        "media": 2.334,
+        "p50": 2.32,
+        "p95": 5.116,
+        "p99": 8.926,
+        "max": 74.666,
+        "aporte": 0.206
+      },
+      "evaluar": {
+        "n": 3022,
+        "media": 0.028,
+        "p50": 0.025,
+        "p95": 0.043,
+        "p99": 0.059,
+        "max": 0.811,
+        "aporte": 0.003
+      },
+      "ingreso": {
+        "n": 440,
+        "media": 0.586,
+        "p50": 0.135,
+        "p95": 0.312,
+        "p99": 0.385,
+        "max": 165.075,
+        "aporte": 0.008
+      },
+      "planificar": {
+        "n": 941,
+        "media": 0.232,
+        "p50": 0.114,
+        "p95": 0.279,
+        "p99": 0.407,
+        "max": 66.571,
+        "aporte": 0.006
+      },
+      "recuperar_contexto": {
+        "n": 440,
+        "media": 2.326,
+        "p50": 2.563,
+        "p95": 5.188,
+        "p99": 6.442,
+        "max": 6.712,
+        "aporte": 0.03
+      }
+    },
+    "por_herramienta": {
+      "actualizar_estado_caso": {
+        "n": 487,
+        "media": 3.777,
+        "p50": 3.881,
+        "p95": 5.774,
+        "p99": 6.546,
+        "max": 74.171,
+        "aporte": 0.329
+      },
+      "buscar_normativa": {
+        "n": 440,
+        "media": 2.976,
+        "p50": 3.724,
+        "p95": 5.129,
+        "p99": 7.189,
+        "max": 20.808,
+        "aporte": 0.234
+      },
+      "calcular_plazo": {
+        "n": 396,
+        "media": 0.096,
+        "p50": 0.102,
+        "p95": 0.151,
+        "p99": 0.194,
+        "max": 0.313,
+        "aporte": 0.007
+      },
+      "crear_tarea": {
+        "n": 394,
+        "media": 1.764,
+        "p50": 1.9,
+        "p95": 2.167,
+        "p99": 7.697,
+        "max": 17.561,
+        "aporte": 0.124
+      },
+      "evaluar_prioridad": {
+        "n": 264,
+        "media": 0.103,
+        "p50": 0.111,
+        "p95": 0.163,
+        "p99": 0.2,
+        "max": 0.486,
+        "aporte": 0.005
+      },
+      "notificar_contingencia": {
+        "n": 93,
+        "media": 0.504,
+        "p50": 0.484,
+        "p95": 0.708,
+        "p99": 0.777,
+        "max": 0.822,
+        "aporte": 0.008
+      },
+      "redactar_documento": {
+        "n": 386,
+        "media": 1.979,
+        "p50": 2.245,
+        "p95": 2.685,
+        "p99": 3.346,
+        "max": 6.001,
+        "aporte": 0.136
+      },
+      "registrar_caso": {
+        "n": 386,
+        "media": 2.258,
+        "p50": 1.934,
+        "p95": 8.526,
+        "p99": 9.355,
+        "max": 10.048,
+        "aporte": 0.156
+      },
+      "verificar_cumplimiento": {
+        "n": 88,
+        "media": 0.06,
+        "p50": 0.068,
+        "p95": 0.115,
+        "p99": 0.151,
+        "max": 0.155,
+        "aporte": 0.001
+      },
+      "verificar_requisitos_ficha": {
+        "n": 88,
+        "media": 0.012,
+        "p50": 0.011,
+        "p95": 0.017,
+        "p99": 0.033,
+        "max": 0.036,
+        "aporte": 0.0
+      }
+    },
+    "por_perturbacion": {
+      "original": {
+        "n": 80,
+        "media": 74.663,
+        "p50": 71.31,
+        "p95": 124.948,
+        "p99": 139.718,
+        "max": 149.496
+      },
+      "parafrasis": {
+        "n": 60,
+        "media": 72.615,
+        "p50": 64.927,
+        "p95": 127.055,
+        "p99": 136.054,
+        "max": 141.044
+      },
+      "typos": {
+        "n": 60,
+        "media": 75.525,
+        "p50": 70.234,
+        "p95": 120.28,
+        "p99": 129.208,
+        "max": 135.027
+      },
+      "informal": {
+        "n": 60,
+        "media": 80.142,
+        "p50": 73.024,
+        "p95": 128.121,
+        "p99": 137.534,
+        "max": 141.073
+      },
+      "mayusculas": {
+        "n": 60,
+        "media": 76.438,
+        "p50": 72.585,
+        "p95": 124.203,
+        "p99": 140.015,
+        "max": 141.26
+      },
+      "pii_extra": {
+        "n": 60,
+        "media": 79.627,
+        "p50": 75.903,
+        "p95": 127.146,
+        "p99": 132.189,
+        "max": 136.435
+      },
+      "largo": {
+        "n": 60,
+        "media": 85.359,
+        "p50": 76.77,
+        "p95": 155.218,
+        "p99": 190.98,
+        "max": 233.322
+      }
+    },
+    "llamadas_rag_por_sesion": 1.0,
+    "rag_consultas_unicas": 8
+  },
+  "recursos": {
+    "cpu_ms_sesion": {
+      "n": 440,
+      "media": 38.12,
+      "p50": 34.413,
+      "p95": 67.518,
+      "p99": 78.306,
+      "max": 94.934
+    },
+    "cpu_sobre_reloj": 0.491,
+    "mem_pico_kb_sesion": {
+      "n": 440,
+      "media": 1640.894,
+      "p50": 2330.9,
+      "p95": 2909.415,
+      "p99": 3185.561,
+      "max": 3212.9
+    },
+    "rss_mb": {
+      "n": 440,
+      "media": 169.499,
+      "p50": 169.65,
+      "p95": 178.605,
+      "p99": 179.0,
+      "max": 179.1
+    },
+    "estado_bytes_por_n_sesion": {
+      "1": {
+        "n": 308,
+        "media": 9825.555,
+        "p50": 8960.5,
+        "p95": 14397.05,
+        "p99": 18644.39,
+        "max": 21609
+      },
+      "2": {
+        "n": 88,
+        "media": 12811.42,
+        "p50": 12388.5,
+        "p95": 16930.9,
+        "p99": 18942.47,
+        "max": 20177
+      },
+      "3": {
+        "n": 44,
+        "media": 14700.091,
+        "p50": 13310.5,
+        "p95": 20366.25,
+        "p99": 22191.53,
+        "max": 23408
+      }
+    },
+    "bitacora_len": {
+      "n": 440,
+      "media": 20.175,
+      "p50": 20.0,
+      "p95": 33.0,
+      "p99": 40.0,
+      "max": 40
+    },
+    "iteraciones_sesion": {
+      "n": 440,
+      "media": 6.868,
+      "p50": 6.0,
+      "p95": 12.0,
+      "p99": 13.0,
+      "max": 14
+    },
+    "spans_por_sesion": 26.8,
+    "duracion_campana_s": 36.3
+  },
+  "rag_variabilidad": {
+    "original": {
+      "recall@4": 1.0,
+      "cobertura_dato_clave": 0.947,
+      "precision_citas": 1.0,
+      "abstencion_correcta": "3/3",
+      "latencia_media_ms": 1.18
+    },
+    "typos": {
+      "recall@4": 1.0,
+      "cobertura_dato_clave": 0.895,
+      "precision_citas": 1.0,
+      "abstencion_correcta": "3/3",
+      "latencia_media_ms": 1.15
+    },
+    "informal": {
+      "recall@4": 1.0,
+      "cobertura_dato_clave": 0.947,
+      "precision_citas": 1.0,
+      "abstencion_correcta": "3/3",
+      "latencia_media_ms": 1.15
+    },
+    "mayusculas": {
+      "recall@4": 1.0,
+      "cobertura_dato_clave": 0.947,
+      "precision_citas": 1.0,
+      "abstencion_correcta": "3/3",
+      "latencia_media_ms": 1.17
+    },
+    "pii_extra": {
+      "recall@4": 1.0,
+      "cobertura_dato_clave": 0.947,
+      "precision_citas": 1.0,
+      "abstencion_correcta": "3/3",
+      "latencia_media_ms": 1.19
+    }
+  }
+}
